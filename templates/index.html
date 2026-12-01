@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fake Job Detector</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <span class="brand-mark">🔍</span>
+    Fake Job Detector
+  </div>
+  <div class="case-id">MODEL: LOGISTIC-REGRESSION + TF-IDF</div>
+</div>
+
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-copy">
+    <p class="eyebrow">Trust Score Engine</p>
+    <h1>Paste a job posting.<br>Get a <span>verdict</span>, not a guess.</h1>
+    <p>Combines a trained language model reading the posting's text with a checklist of missing legitimacy signals — company logo, salary range, screening questions — into one explainable trust score.</p>
+  </div>
+
+  <div class="iso-wrap">
+    <svg viewBox="0 0 460 420" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="topFace" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#2A2A2D"/>
+          <stop offset="100%" stop-color="#1C1C1F"/>
+        </linearGradient>
+        <linearGradient id="leftFace" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#151517"/>
+          <stop offset="100%" stop-color="#0D0D0E"/>
+        </linearGradient>
+        <linearGradient id="rightFace" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#1D1D20"/>
+          <stop offset="100%" stop-color="#131314"/>
+        </linearGradient>
+        <linearGradient id="orangeTop" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#FFA25C"/>
+          <stop offset="100%" stop-color="#FF6B35"/>
+        </linearGradient>
+        <linearGradient id="orangeLeft" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#D9531F"/>
+          <stop offset="100%" stop-color="#B03D14"/>
+        </linearGradient>
+        <linearGradient id="orangeRight" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#E8611F"/>
+          <stop offset="100%" stop-color="#C4491A"/>
+        </linearGradient>
+      </defs>
+
+      <ellipse cx="230" cy="380" rx="150" ry="20" fill="#000" opacity="0.35"/>
+
+      <g transform="translate(60,120)">
+        <polygon points="90,0 180,45 90,90 0,45" fill="url(#topFace)"/>
+        <polygon points="0,45 90,90 90,190 0,145" fill="url(#leftFace)"/>
+        <polygon points="180,45 90,90 90,190 180,145" fill="url(#rightFace)"/>
+        <polygon points="20,40 90,75 90,110 20,75" fill="#0000" stroke="#3A3A3E" stroke-width="1"/>
+        <line x1="15" y1="65" x2="75" y2="97" stroke="#38383C" stroke-width="2"/>
+        <line x1="15" y1="85" x2="60" y2="108" stroke="#38383C" stroke-width="2"/>
+      </g>
+
+      <g transform="translate(230,60)">
+        <polygon points="60,0 120,30 60,60 0,30" fill="url(#orangeTop)"/>
+        <polygon points="0,30 60,60 60,130 0,100" fill="url(#orangeLeft)"/>
+        <polygon points="120,30 60,60 60,130 120,100" fill="url(#orangeRight)"/>
+        <text x="60" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="700" font-size="15" fill="#3A1500">!</text>
+      </g>
+
+      <g transform="translate(120,230)">
+        <polygon points="70,0 140,35 70,70 0,35" fill="url(#topFace)"/>
+        <polygon points="0,35 70,70 70,150 0,115" fill="url(#leftFace)"/>
+        <polygon points="140,35 70,70 70,150 140,115" fill="url(#rightFace)"/>
+      </g>
+
+      <g transform="translate(150,255)" opacity="0.95">
+        <circle cx="30" cy="30" r="26" fill="none" stroke="#FF8A5C" stroke-width="5"/>
+        <line x1="49" y1="49" x2="72" y2="72" stroke="#FF8A5C" stroke-width="7" stroke-linecap="round"/>
+      </g>
+
+      <g transform="translate(300,190)">
+        <circle cx="0" cy="0" r="42" fill="url(#orangeTop)" opacity="0.95"/>
+        <path d="M-14,2 L-4,12 L16,-10" stroke="#3A1500" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </g>
+
+      <g fill="#3A3A3E">
+        <circle cx="40" cy="60" r="3"/><circle cx="55" cy="60" r="3"/><circle cx="70" cy="60" r="3"/>
+        <circle cx="40" cy="75" r="3"/><circle cx="55" cy="75" r="3"/><circle cx="70" cy="75" r="3"/>
+      </g>
+      <g fill="#3A3A3E">
+        <circle cx="400" cy="330" r="3"/><circle cx="415" cy="330" r="3"/><circle cx="430" cy="330" r="3"/>
+        <circle cx="400" cy="345" r="3"/><circle cx="415" cy="345" r="3"/><circle cx="430" cy="345" r="3"/>
+      </g>
+    </svg>
+  </div>
+</div>
+
+<div class="layout">
+
+  <div class="panel" id="panelLeft">
+    <p class="panel-title">Case Intake</p>
+
+    <label>Job Posting Text</label>
+    <textarea id="text" rows="7" placeholder="Paste the full job description here..."></textarea>
+
+    <div class="grid2">
+      <div>
+        <label>Salary Range <span class="hint">(if mentioned)</span></label>
+        <input type="text" id="salary_range" placeholder="e.g. 30000-50000">
+      </div>
+      <div>
+        <label>Industry <span class="hint">(if mentioned)</span></label>
+        <input type="text" id="industry" placeholder="e.g. IT Services">
+      </div>
+    </div>
+
+    <label>Company Profile <span class="hint">(if mentioned)</span></label>
+    <textarea id="company_profile" rows="2" placeholder="Any company description text..."></textarea>
+
+    <label>Required Education <span class="hint">(if mentioned)</span></label>
+    <input type="text" id="required_education" placeholder="e.g. Bachelor's Degree">
+
+    <div class="checks">
+      <label class="check-item"><input type="checkbox" id="has_company_logo"> Has company logo</label>
+      <label class="check-item"><input type="checkbox" id="has_questions"> Has screening questions</label>
+    </div>
+
+    <button class="submit" onclick="checkJob()">Run Trust Check</button>
+  </div>
+
+  <div class="panel verdict-panel" id="panelRight">
+    <p class="panel-title">Verdict</p>
+
+    <div id="empty-state" class="empty-state">
+      <div class="icon">🗂️</div>
+      <p>Fill in the case intake and run a check —<br>your trust score will appear here.</p>
+    </div>
+
+    <div id="loading" class="loading">ANALYZING POSTING…</div>
+
+    <div id="result-content">
+      <div class="gauge-wrap">
+        <svg viewBox="0 0 200 200">
+          <circle class="gauge-track" cx="100" cy="100" r="90"></circle>
+          <circle class="gauge-fill" id="gaugeFill" cx="100" cy="100" r="90"></circle>
+        </svg>
+        <div class="gauge-center">
+          <div class="gauge-score" id="scoreText">0</div>
+          <div class="gauge-max">/ 100 RISK</div>
+        </div>
+      </div>
+
+      <div class="verdict-label" id="verdictLabel">—</div>
+      <div class="verdict-sub" id="verdictSub">—</div>
+
+      <div class="subscores">
+        <div class="subscore">
+          <div class="k">Text Signal</div>
+          <div class="v" id="mlScoreText">—</div>
+        </div>
+        <div class="subscore">
+          <div class="k">Metadata Signal</div>
+          <div class="v" id="flagScoreText">—</div>
+        </div>
+      </div>
+
+      <p class="flags-title">Red Flags Detected</p>
+      <div id="flagsContainer"></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+const CIRCUMFERENCE = 2 * Math.PI * 90;
+
+function attachTilt(el){
+  const maxTilt = 4;
+  el.addEventListener('mousemove', (e) => {
+    const rect = el.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width;
+    const y = (e.clientY - rect.top) / rect.height;
+    const rotateY = (x - 0.5) * maxTilt * 2;
+    const rotateX = (0.5 - y) * maxTilt * 2;
+    el.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  });
+  el.addEventListener('mouseleave', () => {
+    el.style.transform = 'rotateX(0deg) rotateY(0deg)';
+  });
+}
+attachTilt(document.getElementById('panelLeft'));
+attachTilt(document.getElementById('panelRight'));
+
+async function checkJob() {
+  const payload = {
+    text: document.getElementById('text').value,
+    salary_range: document.getElementById('salary_range').value,
+    company_profile: document.getElementById('company_profile').value,
+    required_education: document.getElementById('required_education').value,
+    industry: document.getElementById('industry').value,
+    has_company_logo: document.getElementById('has_company_logo').checked ? 1 : 0,
+    has_questions: document.getElementById('has_questions').checked ? 1 : 0
+  };
+
+  document.getElementById('empty-state').style.display = 'none';
+  document.getElementById('result-content').style.display = 'none';
+  document.getElementById('loading').style.display = 'block';
+
+  const response = await fetch('/predict', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+
+  const data = await response.json();
+
+  document.getElementById('loading').style.display = 'none';
+  document.getElementById('result-content').style.display = 'block';
+
+  const riskKey = data.label.split(' ')[0];
+  const colorMap = { Low: 'var(--low)', Medium: 'var(--med)', High: 'var(--high)' };
+  const color = colorMap[riskKey] || 'var(--accent)';
+
+  const gauge = document.getElementById('gaugeFill');
+  const offset = CIRCUMFERENCE - (data.final_score / 100) * CIRCUMFERENCE;
+  gauge.style.stroke = color;
+  requestAnimationFrame(() => { gauge.style.strokeDashoffset = offset; });
+
+  document.getElementById('scoreText').textContent = data.final_score;
+  document.getElementById('scoreText').style.color = color;
+
+  document.getElementById('verdictLabel').textContent = data.label;
+  document.getElementById('verdictLabel').style.color = color;
+  document.getElementById('verdictSub').textContent =
+    riskKey === 'Low' ? 'This posting shows few warning signs.' :
+    riskKey === 'Medium' ? 'Some signals worth a closer look.' :
+    'Multiple strong warning signs detected.';
+
+  document.getElementById('mlScoreText').textContent = data.ml_score;
+  document.getElementById('flagScoreText').textContent = data.flag_score;
+
+  const flagsContainer = document.getElementById('flagsContainer');
+  if (data.red_flags.length > 0) {
+    flagsContainer.innerHTML = '<ul class="flag-list">' +
+      data.red_flags.map(f => `<li>${f}</li>`).join('') +
+      '</ul>';
+  } else {
+    flagsContainer.innerHTML = '<div class="no-flags">No red flags found — all legitimacy signals present.</div>';
+  }
+}
+</script>
+
+</body>
+</html>
