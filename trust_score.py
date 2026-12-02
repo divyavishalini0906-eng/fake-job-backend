@@ -36,15 +36,37 @@ TEXT_RULES = [
 
 
 def text_red_flags(text):
-    """Find scam wording in the raw posting text."""
+    """Find scam wording in the raw posting text.
+    Also returns the exact phrase that triggered each flag (evidence)."""
     raw = text.lower()
-    flags, points, critical = [], 0, False
+    flags, evidence, points, critical = [], [], 0, False
     for pattern, message, pts, is_critical in TEXT_RULES:
-        if re.search(pattern, raw):
+        m = re.search(pattern, raw)
+        if m:
             flags.append(message)
+            evidence.append({"flag": message, "match": m.group(0).strip()[:80]})
             points += pts
             critical = critical or is_critical
-    return flags, min(points, 100), critical
+    return flags, min(points, 100), critical, evidence
+
+
+def explain_words(vector, top_n=6):
+    """Explainable AI: which words pushed the ML score up (risky) or down (safe).
+    For Logistic Regression: contribution = tfidf value x model coefficient."""
+    try:
+        coefs = model.coef_[0]
+        names = vectorizer.get_feature_names_out()
+        row = vector.tocoo()
+        contribs = [(names[j], float(v) * float(coefs[j])) for j, v in zip(row.col, row.data)]
+        risky = sorted([c for c in contribs if c[1] > 0], key=lambda c: -c[1])[:top_n]
+        safe = sorted([c for c in contribs if c[1] < 0], key=lambda c: c[1])[:top_n]
+        return (
+            [{"word": w, "weight": round(c, 4)} for w, c in risky],
+            [{"word": w, "weight": round(abs(c), 4)} for w, c in safe],
+        )
+    except Exception:
+        # If the model has no coefficients, just skip the explanation
+        return [], []
 
 
 def compute_trust_score(text,
@@ -61,7 +83,8 @@ def compute_trust_score(text,
     ml_score = ml_probability * 100
 
     # 1) Flags from the wording of the posting (always run)
-    red_flags, flag_score, critical = text_red_flags(text)
+    red_flags, flag_score, critical, evidence = text_red_flags(text)
+    top_risky, top_safe = explain_words(vector)
 
     # 2) Missing-field flags (only for fields that were actually provided)
     structured = any(v is not None for v in (
@@ -106,7 +129,10 @@ def compute_trust_score(text,
         "flag_score": flag_score,
         "final_score": final_score,
         "label": label,
-        "red_flags": red_flags
+        "red_flags": red_flags,
+        "evidence": evidence,
+        "top_risky_words": top_risky,
+        "top_safe_words": top_safe
     }
 
 
